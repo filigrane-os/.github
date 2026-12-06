@@ -8,7 +8,7 @@
 <p align="center"><em>The OS, discreetly.</em></p>
 
 <p align="center">
-  <img src="img/desktop.png" alt="The Filigrane desktop: the bar, Casier, Aéroport and the Rob chat drawer over a misty forest, with the Quai at the bottom" width="820">
+  <img src="img/desktop.png" alt="The Filigrane desktop: the bar, Casier, Aéroport and the Lia chat drawer over a misty forest, with the Quai at the bottom" width="820">
 </p>
 
 **Filigrane** is a light, modern Linux desktop built on [Void Linux](https://voidlinux.org) and the [niri](https://github.com/YaLTeR/niri) compositor, with its own shell and a handful of small native apps. The whole machine is described by one git repository, so any x86-64 PC, virtual machine or Intel Mac can replay it.
@@ -46,15 +46,24 @@ Written in Quickshell (QML) on top of niri, and all in one coherent look:
 
 ## The apps
 
-Small, fast, native (Rust and Qt Quick), each with its own icon, an *About* card, a menu exposed to the bar, and a plain config file (`~/.config/filigrane/<app>.toml`) for settings and theme. They run on any Wayland desktop with Qt 6; Filigrane is where they feel at home.
+Small, fast, native (Rust and Qt Quick), all built on one shared kit, [`fili-ui`](https://github.com/filigrane-os/fili-ui), each with its own icon, an *About* card, a menu exposed to the bar, and a plain config file (`~/.config/filigrane/<app>.toml`) for settings and theme. They run on any Wayland desktop with Qt 6; Filigrane is where they feel at home.
 
-| | App | What it is |
+| App | Repository | What it is |
 |---|---|---|
-| <img src="img/fili-file.svg" width="56" alt=""> | **[Casier](https://github.com/filigrane-os/fili-file)** (`fili-file`) | A fast, keyboard-first file manager: list and grid, preview, interactive path, bulk rename, nearby sharing, file portal. |
-| <img src="img/fili-archive.svg" width="56" alt=""> | **Archiveur** (`fili-archive`) | Compress and extract, built into Casier's binary. |
-| <img src="img/fili-mail.svg" width="56" alt=""> | **[Facteur](https://github.com/filigrane-os/fili-mail)** (`fili-mail`) | A mail client with a background daemon that watches every account: Gmail, IMAP/SMTP, JMAP, Microsoft 365. Built on [Omamail](https://github.com/huacnlee/omamail)'s engine. |
-| <img src="img/fili-term.svg" width="56" alt=""> | **[Aéroport](https://github.com/filigrane-os/fili-term)** (`fili-term`) | The terminal: a Rust session daemon that keeps your sessions alive if a window crashes, and a Qt Quick window that paints only what changed. |
-| | **Rob** (`fili-chat`) | The AI drawer, below. |
+| **Casier** | [`fili-file`](https://github.com/filigrane-os/fili-file) | A fast, keyboard-first file manager: list and grid, preview, interactive path, bulk rename, nearby sharing, file portal. |
+| **Archiveur** | `fili-archive` | Compress and extract, built into Casier's binary. |
+| **Facteur** | [`fili-mail`](https://github.com/filigrane-os/fili-mail) | A mail client with a background daemon that watches every account (Gmail, IMAP/SMTP, JMAP, Microsoft 365) and filters that sort the Inbox for you. Built on [Omamail](https://github.com/huacnlee/omamail)'s engine. |
+| **Aéroport** | [`fili-term`](https://github.com/filigrane-os/fili-term) | The terminal: a Rust session daemon that keeps your sessions alive if a window crashes, and a Qt Quick window that paints only what changed. |
+| **Conversations** | [`fili-im`](https://github.com/filigrane-os/fili-im) | Instant messaging: WhatsApp and Google Messages in one light native app. |
+| **Agenda** | [`fili-cal`](https://github.com/filigrane-os/fili-cal) | The calendar and the reminders. |
+| **Carnet** | [`fili-notes`](https://github.com/filigrane-os/fili-notes) | Notes as plain Markdown files edited as blocks, compatible with an Obsidian vault. |
+| **Épreuve** | [`fili-preview`](https://github.com/filigrane-os/fili-preview) | Document and image viewer: PDF, EPUB, comics, pictures, text; markup, page operations, live reload. |
+| **Baladeur** | [`fili-music`](https://github.com/filigrane-os/fili-music) | The music player. |
+| **Cinema** | [`fili-video`](https://github.com/filigrane-os/fili-video) | The video player (libmpv); it resumes where you stopped. |
+| **Cassette** | [`fili-recorder`](https://github.com/filigrane-os/fili-recorder) | Sound recorder and player. |
+| **PhotoCraft** | [`fili-photocraft`](https://github.com/filigrane-os/fili-photocraft) | An image editor on the PhotoCraft engine. |
+| **Aiguillage** | [`fili-branch`](https://github.com/filigrane-os/fili-branch) | The git projects of the machine, their unmerged branches, tests and a merge in one click. |
+| **Lia** | [`fili-ai`](https://github.com/filigrane-os/fili-ai) | The optional AI assistant, below. |
 
 <p align="center">
   <img src="img/01-list-dark.png" alt="Casier, dark theme" width="400">
@@ -67,13 +76,13 @@ Small, fast, native (Rust and Qt Quick), each with its own icon, an *About* card
 </p>
 <p align="center"><sub>Aéroport.</sub></p>
 
-Each app carries a display name that is the one you see everywhere in the OS (Casier, Facteur, Aéroport); the program name (`fili-file`…) stays in the code and the commands.
+Each app carries a display name that is the one you see everywhere in the OS (Casier, Facteur, Aéroport…); the program name (`fili-file`…) stays in the code and the commands.
 
 ## The AI
 
 The agent is part of the system, not a window bolted on top.
 
-- **`Mod+Y`** opens a chat drawer (**Rob**) on the edge of the screen. Sessions are kept while it is hidden, and a session can follow an application.
+- **`Mod+Y`** opens **Lia**, a chat drawer on the edge of the screen (its own optional package, [`fili-ai`](https://github.com/filigrane-os/fili-ai)). Sessions are kept while it is hidden, and `Mod+Ctrl+Y` asks Lia about the application you are in. Answers are shown as markdown, and Lia can ask you structured questions.
 - **It knows the machine.** The repository's rules (xbps, runit, layers, resource budget) are its working instructions, so it answers "why is my Wi-Fi down?" or "install a PDF reader" the way this system does it, and asks before anything weighty (updates, services, system files).
 - **It sees what you were looking at.** `Mod+Y` notes the active application and selection: "rename these files" works.
 - **It is reversible.** File changes go through `fili-tx`, one transaction per request, undone with `fili-tx undo`.
@@ -81,7 +90,7 @@ The agent is part of the system, not a window bolted on top.
 
 ## Why Rust
 
-Most of what Filigrane writes itself is Rust: the apps (Casier, Facteur, Aéroport), the daemons (terminal sessions, mail watcher, chat sessions, automount) and the tools behind the bar (statistics, global menu, `fili-tx`, `budget`). The shell's look is QML (Quickshell), driven by those small Rust programs. The reasons are the ones the project is about:
+Most of what Filigrane writes itself is Rust: the apps (Casier, Facteur, Aéroport, Conversations, Carnet…), the daemons (terminal sessions, mail watcher, assistant sessions, automount) and the tools behind the bar (statistics, global menu, `fili-tx`, `budget`). The shell's look is QML (Quickshell), driven by those small Rust programs. The reasons are the ones the project is about:
 
 - **No runtime to carry.** No garbage collector, no interpreter, no JVM or Node: a background daemon costs a few megabytes, and idle really is idle.
 - **Fast to start, fast to paint.** Native code, and Qt Quick rendered from Rust, so a window opens at once and only paints what changed.
@@ -103,10 +112,12 @@ Most of what Filigrane writes itself is Rust: the apps (Casier, Facteur, Aéropo
 | Repository | Contents |
 |---|---|
 | [**filigrane**](https://github.com/filigrane-os/filigrane) | The distribution: packages, services, dotfiles, shell, tools, docs, ISO |
-| [fili-file](https://github.com/filigrane-os/fili-file) · [fili-mail](https://github.com/filigrane-os/fili-mail) · [fili-term](https://github.com/filigrane-os/fili-term) | Casier, Facteur, Aéroport |
+| [fili-ui](https://github.com/filigrane-os/fili-ui) | The shared Qt Quick kit (`Fili.UI`) used by every app |
+| Apps | [fili-file](https://github.com/filigrane-os/fili-file) · [fili-mail](https://github.com/filigrane-os/fili-mail) · [fili-term](https://github.com/filigrane-os/fili-term) · [fili-im](https://github.com/filigrane-os/fili-im) · [fili-cal](https://github.com/filigrane-os/fili-cal) · [fili-notes](https://github.com/filigrane-os/fili-notes) · [fili-preview](https://github.com/filigrane-os/fili-preview) · [fili-music](https://github.com/filigrane-os/fili-music) · [fili-video](https://github.com/filigrane-os/fili-video) · [fili-recorder](https://github.com/filigrane-os/fili-recorder) · [fili-photocraft](https://github.com/filigrane-os/fili-photocraft) · [fili-branch](https://github.com/filigrane-os/fili-branch) · [fili-ai](https://github.com/filigrane-os/fili-ai) |
 | [niri](https://github.com/filigrane-os/niri) | niri with one patch (display handling on docks) |
+| [localsend-daemon](https://github.com/filigrane-os/localsend-daemon) | LocalSend v2 daemon and CLI in Rust, used for nearby sharing |
 | [fili-index](https://github.com/filigrane-os/fili-index) | Index of installable apps, bar plugins and web apps |
-| `fili-bar-*` | Bar plugins |
+| `fili-bar-*` | Bar plugins ([iCloud](https://github.com/filigrane-os/fili-bar-icloud), [VPN](https://github.com/filigrane-os/fili-bar-vpn), [Proton Mail](https://github.com/filigrane-os/fili-bar-proton-mail), [Proton Calendar](https://github.com/filigrane-os/fili-bar-proton-calendar), [WhatsApp](https://github.com/filigrane-os/fili-bar-whatsapp)) |
 
 ## Try it
 
