@@ -13,4 +13,6 @@
 
 <p align="center">A light Linux desktop built on Void Linux and niri, with its own shell and small native apps.</p>
 
+<p align="center"><strong>Alpha version.</strong> Used every day for real work, but not ready for everyone yet: tried on very few computers, and the installation image is a prototype.</p>
+
 <p align="center"><a href="https://github.com/filigrane-os/filigrane#readme"><strong>Everything about Filigrane is in the main repository →</strong></a></p>
